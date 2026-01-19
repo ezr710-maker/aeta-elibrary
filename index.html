@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AETA e-Library</title>
+  <meta name="description" content="AETA 전자도서관(e-Library): 신학·AI융합·교육·리더십 학술자료 포털" />
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121a33; --text:#eef2ff; --muted:#b7c0e0;
+      --line:rgba(255,255,255,.12); --accent:#7aa2ff; --accent2:#74f0c5;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(122,162,255,.35), transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(116,240,197,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:24px}
+    header{
+      padding:18px 18px 8px; border:1px solid var(--line); border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      backdrop-filter: blur(8px);
+    }
+    .brand{display:flex; gap:14px; align-items:center}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent2), var(--accent));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .brand h1{margin:0; font-size:20px; letter-spacing:.2px}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:13px}
+    .tools{
+      margin-top:14px; display:grid; grid-template-columns: 1fr 210px 210px; gap:10px;
+    }
+    input, select, button{
+      width:100%; padding:12px 12px; border-radius:12px; border:1px solid var(--line);
+      background:rgba(255,255,255,.04); color:var(--text); outline:none;
+    }
+    button{cursor:pointer; background:linear-gradient(90deg, rgba(122,162,255,.25), rgba(116,240,197,.18));}
+    button:hover{filter:brightness(1.1)}
+    main{margin-top:18px; display:grid; grid-template-columns: 1fr; gap:14px}
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+    .card{
+      border:1px solid var(--line); border-radius:16px; padding:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      min-height:140px;
+    }
+    .tag{display:inline-flex; gap:6px; align-items:center; padding:5px 9px; border-radius:999px;
+      border:1px solid var(--line); color:var(--muted); font-size:12px;
+      background:rgba(255,255,255,.03);
+    }
+    .title{margin:10px 0 6px; font-size:15px}
+    .desc{margin:0; color:var(--muted); font-size:13px; line-height:1.45}
+    .meta{margin-top:10px; display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:12px}
+    footer{margin:18px 0 4px; color:var(--muted); font-size:12px; text-align:center}
+    .pillbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .pill{
+      padding:7px 10px; border-radius:999px; border:1px solid var(--line);
+      background:rgba(255,255,255,.03); color:var(--muted); font-size:12px; cursor:pointer;
+    }
+    .pill.active{color:var(--text); border-color: rgba(122,162,255,.55); background:rgba(122,162,255,.10)}
+    .notice{margin-top:10px; color:var(--muted); font-size:12px; line-height:1.5}
+    @media (max-width: 980px){
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .tools{grid-template-columns: 1fr 1fr; }
+      .tools select:last-of-type{grid-column: 1 / -1}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns: 1fr}
+      .tools{grid-template-columns: 1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>AETA e-Library</h1>
+          <p>신학 · AI융합 · 교육 · 리더십 학술자료 포털 (Hybrid Library Gateway)</p>
+        </div>
+      </div>
+
+      <div class="tools" role="search">
+        <input id="q" placeholder="검색: 예) theology, biblical, AI ethics, education, leadership…" />
+        <select id="category">
+          <option value="all">전체 카테고리</option>
+          <option value="theology">신학/성경</option>
+          <option value="ai">AI/기술/윤리</option>
+          <option value="education">교육학/교육연구</option>
+          <option value="humanities">철학/인문/세계관</option>
+          <option value="multidisciplinary">종합 학술검색</option>
+        </select>
+        <select id="type">
+          <option value="all">전체 자료유형</option>
+          <option value="journals">저널/논문</option>
+          <option value="books">도서</option>
+          <option value="tools">연구 도구/포털</option>
+          <option value="bible">성경/원어 도구</option>
+        </select>
+        <button id="reset" type="button">필터 초기화</button>
+      </div>
+
+      <div class="pillbar" aria-label="빠른 필터">
+        <div class="pill active" data-pill="all">All</div>
+        <div class="pill" data-pill="theology">Theology</div>
+        <div class="pill" data-pill="ai">AI</div>
+        <div class="pill" data-pill="education">Education</div>
+        <div class="pill" data-pill="humanities">Humanities</div>
+        <div class="pill" data-pill="multidisciplinary">Research Search</div>
+      </div>
+
+      <div class="notice">
+        * 이 페이지는 “링크형 전자도서관” 기본 템플릿입니다. 기관 계정 기반 DB(예: ATLA, EBSCO, ProQuest)를 도입하면, 같은 구조로 “구독 DB”를 추가할 수 있습니다.
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="grid" id="cards"></div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> AETA Academic Library · e-Library Gateway
+    </footer>
+  </div>
+
+  <script>
+    const resources = [
+      // Multidisciplinary search / research discovery
+      {name:"DOAJ (Directory of Open Access Journals)", category:"multidisciplinary", type:"journals", url:"https://doaj.org/", desc:"품질 검증된 오픈액세스 학술저널 디렉터리."},
+      {name:"CORE", category:"multidisciplinary", type:"journals", url:"https://core.ac.uk/", desc:"전 세계 오픈액세스 논문/리포지터리 통합 검색."},
+      {name:"Semantic Scholar", category:"multidisciplinary", type:"tools", url:"https://www.semanticscholar.org/", desc:"AI 기반 학술 검색(논문 요약/연관 연구 탐색)."},
+      {name:"arXiv", category:"multidisciplinary", type:"journals", url:"https://arxiv.org/", desc:"주요 분야 프리프린트(검증 전 논문) 저장소."},
+      {name:"OpenAlex", category:"multidisciplinary", type:"tools", url:"https://openalex.org/", desc:"오픈 서지/인용 데이터 카탈로그(연구지형 파악)."},
+      {name:"JSTOR Open & Free", category:"multidisciplinary", type:"journals", url:"https://about.jstor.org/products/jstor-platform/whats-on-jstor/open-and-free/", desc:"JSTOR의 무료/오픈 콘텐츠 모음."},
+
+      // Books
+      {name:"DOAB (Directory of Open Access Books)", category:"multidisciplinary", type:"books", url:"https://www.doabooks.org/", desc:"오픈액세스 학술 도서(단행본) 디렉터리."},
+      {name:"OAPEN", category:"multidisciplinary", type:"books", url:"https://www.oapen.org/", desc:"피어리뷰 기반 오픈액세스 학술 도서 플랫폼."},
+      {name:"Internet Archive", category:"multidisciplinary", type:"books", url:"https://archive.org/", desc:"디지털 도서관(텍스트·오디오·영상·웹아카이브)."},
+
+      // Theology / Bible
+      {name:"CCEL (Christian Classics Ethereal Library)", category:"theology", type:"books", url:"https://www.ccel.org/", desc:"교회사 고전·신학 고전 전자 텍스트."},
+      {name:"STEP Bible", category:"theology", type:"bible", url:"https://www.stepbible.org/", desc:"원어(히브리어/헬라어) 지원 성경 연구 도구(온라인/오프라인)."},
+      {name:"Perseus Digital Library", category:"theology", type:"bible", url:"https://www.perseus.tufts.edu/hopper/", desc:"고전 헬라어/라틴어 텍스트 및 도구(언어학/원전)."},
+
+      // Education
+      {name:"ERIC", category:"education", type:"journals", url:"https://eric.ed.gov/", desc:"교육학 연구 DB(미 교육부 IES 후원)."},
+
+      // AI / Ethics (as portals/search)
+      {name:"Papers with Code", category:"ai", type:"tools", url:"https://paperswithcode.com/", desc:"논문-코드-벤치마크 연결(최신 AI 연구 추적)."},
+      {name:"Stanford Encyclopedia of Philosophy", category:"humanities", type:"tools", url:"https://plato.stanford.edu/", desc:"철학 주제 백과(학술적 레퍼런스)."},
+    ];
+
+    const cards = document.getElementById('cards');
+    const q = document.getElementById('q');
+    const category = document.getElementById('category');
+    const type = document.getElementById('type');
+    const reset = document.getElementById('reset');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    function render(list){
+      cards.innerHTML = "";
+      if(!list.length){
+        cards.innerHTML = '<div class="card"><div class="tag">No results</div><h3 class="title">검색 결과가 없습니다.</h3><p class="desc">키워드를 바꾸거나 필터를 초기화해 보세요.</p></div>';
+        return;
+      }
+      list.forEach(r=>{
+        const el = document.createElement('a');
+        el.className = "card";
+        el.href = r.url;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+        el.innerHTML = `
+          <div class="tag">${labelCat(r.category)} · ${labelType(r.type)}</div>
+          <h3 class="title">${escapeHtml(r.name)}</h3>
+          <p class="desc">${escapeHtml(r.desc)}</p>
+          <div class="meta">
+            <span>Open in new tab</span>
+            <span>↗</span>
+          </div>
+        `;
+        cards.appendChild(el);
+      });
+    }
+
+    function labelCat(c){
+      return {
+        theology:"신학/성경",
+        ai:"AI/기술/윤리",
+        education:"교육학",
+        humanities:"철학/인문",
+        multidisciplinary:"종합검색"
+      }[c] || c;
+    }
+    function labelType(t){
+      return {journals:"저널/논문", books:"도서", tools:"연구도구", bible:"성경/원어"}[t] || t;
+    }
+
+    function escapeHtml(s){
+      return (s||"").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function applyFilters(){
+      const query = (q.value || "").trim().toLowerCase();
+      const cat = category.value;
+      const ty = type.value;
+
+      const out = resources.filter(r=>{
+        const okQ = !query || (r.name + " " + r.desc).toLowerCase().includes(query);
+        const okC = (cat === "all") || (r.category === cat);
+        const okT = (ty === "all") || (r.type === ty);
+        return okQ && okC && okT;
+      });
+      render(out);
+    }
+
+    q.addEventListener('input', applyFilters);
+    category.addEventListener('change', applyFilters);
+    type.addEventListener('change', applyFilters);
+
+    reset.addEventListener('click', ()=>{
+      q.value = "";
+      category.value = "all";
+      type.value = "all";
+      document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+      document.querySelector('.pill[data-pill="all"]').classList.add('active');
+      applyFilters();
+    });
+
+    document.querySelectorAll('.pill').forEach(p=>{
+      p.addEventListener('click', ()=>{
+        document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+        p.classList.add('active');
+        const val = p.dataset.pill;
+        category.value = (val === "all") ? "all" : val;
+        applyFilters();
+      });
+    });
+
+    // Initial render
+    render(resources);
+  </script>
+</body>
+</html>
